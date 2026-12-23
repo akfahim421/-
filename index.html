@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>পার্বতীনগর–বঙ্গাখাঁ কমিউনিটি গ্রুপ | ফটো কার্ড জেনারেটর</title>
+  <meta name="description" content="পার্বতীনগর–বঙ্গাখাঁ কমিউনিটি গ্রুপের অফিসিয়াল ফটো কার্ড জেনারেটর। আপনার ছবি, নাম ও বার্তা দিয়ে HD ফেসবুক পোস্টার তৈরি করুন।" />
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <img src="logo.png" alt="পার্বতীনগর–বঙ্গাখাঁ লোগো" class="brand-logo" />
+        <div class="brand-text">
+          <h1>পার্বতীনগর–বঙ্গাখাঁ</h1>
+          <p>ফটো কার্ড জেনারেটর</p>
+        </div>
+      </div>
+      <span class="badge-size">HD 4:5</span>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container">
+    <!-- Live Preview Section -->
+    <section class="preview-section">
+      <div class="preview-label-row">
+        <span class="preview-title">লাইভ প্রিভিউ</span>
+        <span class="live-pill"><span class="live-dot"></span> LIVE</span>
+      </div>
+
+      <div class="canvas-wrapper" id="canvasWrapper" title="ছবি আপলোড করতে ক্লিক করুন">
+        <canvas id="cardCanvas" width="1080" height="1350"></canvas>
+      </div>
+      <p class="preview-hint">ডাউনলোড সাইজ: ১০৮০ × ১৩৫০ পিক্সেল (ফেসবুক পোস্টার সাইজ)</p>
+    </section>
+
+    <!-- Step 1: Photo Upload -->
+    <section class="step-card">
+      <div class="step-header">
+        <span class="step-num">১</span>
+        <h2>ছবি দিন</h2>
+      </div>
+      <input type="file" id="photoInput" accept="image/*" hidden />
+      <div class="upload-actions">
+        <button type="button" class="btn-upload" id="uploadBtn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="17 8 12 3 7 8"/>
+            <line x1="12" y1="3" x2="12" y2="15"/>
+          </svg>
+          <span id="uploadBtnText">ছবি আপলোড করুন</span>
+        </button>
+        <button type="button" class="btn-reedit" id="reeditBtn" hidden>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20h9"/>
+            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+          </svg>
+          <span>ক্রপ/জুম</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Step 2: Name -->
+    <section class="step-card">
+      <div class="step-header">
+        <span class="step-num">২</span>
+        <h2>আপনার নাম লিখুন</h2>
+      </div>
+      <div class="input-with-icon">
+        <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+          <circle cx="12" cy="7" r="4"/>
+        </svg>
+        <input type="text" id="nameInput" maxlength="32" placeholder="যেমন: রাফিউজ্জামান ইসলাম" autocomplete="name" />
+      </div>
+    </section>
+
+    <!-- Step 3: Message -->
+    <section class="step-card">
+      <div class="step-header">
+        <span class="step-num">৩</span>
+        <h2>বার্তা লিখুন</h2>
+      </div>
+      <textarea id="messageInput" rows="2" maxlength="50" placeholder="আপনার সংক্ষিপ্ত বার্তা লিখুন...">আমার এলাকা, আমার গর্ব—আমি আছি এই পথচলায়।</textarea>
+      <div class="char-meta">
+        <span class="hint-small">সর্বোচ্চ ৫০ অক্ষর</span>
+        <span id="charCount">৪০/৫০</span>
+      </div>
+    </section>
+
+    <!-- Step 4: Frame Selection -->
+    <section class="step-card">
+      <div class="step-header">
+        <span class="step-num">৪</span>
+        <h2>ফ্রেম বাছাই করুন</h2>
+      </div>
+      <div class="frame-grid" id="frameGrid">
+        <button type="button" class="frame-option active" data-frame="classic">
+          <canvas width="180" height="225" data-thumb="classic"></canvas>
+          <span>ক্লাসিক রিং</span>
+        </button>
+        <button type="button" class="frame-option" data-frame="wave">
+          <canvas width="180" height="225" data-thumb="wave"></canvas>
+          <span>রয়্যাল ওয়েভ</span>
+        </button>
+        <button type="button" class="frame-option" data-frame="poster">
+          <canvas width="180" height="225" data-thumb="poster"></canvas>
+          <span>মডার্ন পোস্টার</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Download Button -->
+    <button type="button" class="btn-download" id="downloadBtn">
+      <span>ডাউনলোড করুন (HD PNG)</span>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+        <polyline points="7 10 12 15 17 10"/>
+        <line x1="12" y1="15" x2="12" y2="3"/>
+      </svg>
+    </button>
+
+    <p class="privacy-note">
+      আপনার ছবি কোনো সার্ভারে আপলোড হয় না—সম্পূর্ণ আপনার ফোনের ব্রাউজারেই তৈরি হয়।
+    </p>
+  </main>
+
+  <footer class="app-footer">
+    <p><strong>পার্বতীনগর–বঙ্গাখাঁ কমিউনিটি গ্রুপ</strong></p>
+    <p>যোগাযোগ • সহযোগিতা • উন্নয়ন</p>
+  </footer>
+
+  <!-- Crop / Zoom Modal -->
+  <div class="modal-backdrop" id="cropModal" hidden>
+    <div class="modal-sheet">
+      <div class="modal-top">
+        <h3>ছবি এডিট করুন</h3>
+        <button type="button" class="modal-close" id="cropCloseBtn" aria-label="বন্ধ করুন">&times;</button>
+      </div>
+      <p class="modal-sub">আঙুল দিয়ে টেনে অবস্থান ও নিচের স্লাইডার দিয়ে ছোট-বড় করুন</p>
+
+      <div class="crop-stage" id="cropStage">
+        <canvas id="cropCanvas" width="320" height="320"></canvas>
+      </div>
+
+      <div class="zoom-row">
+        <span>ছোট</span>
+        <input type="range" id="zoomSlider" min="1" max="3.5" step="0.01" value="1" />
+        <span>বড়</span>
+      </div>
+
+      <div class="modal-preview-box">
+        <span class="mini-label">কার্ড প্রিভিউ</span>
+        <canvas id="modalPreviewCanvas" width="240" height="300"></canvas>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-cancel" id="cropCancelBtn">বাতিল</button>
+        <button type="button" class="btn-reset" id="cropResetBtn">রিসেট</button>
+        <button type="button" class="btn-confirm" id="cropConfirmBtn">নিশ্চিত করুন</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="logo-data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
